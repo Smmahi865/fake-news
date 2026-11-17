@@ -44,10 +44,8 @@ fake-news/
 
 1. Open https://colab.research.google.com, then **File → Upload notebook** and choose `notebooks/Phase1_Fake_News_Colab.ipynb`.
 2. **Runtime → Change runtime type → T4 GPU**.
-3. **Get the dataset:**
-   - Open the official [Fakeddit Drive folder](https://drive.google.com/drive/folders/1jU7qgDqU1je9Y0PMKJ_f31yXRo5uWGFm) and go into `multimodal_only_samples`.
-   - Download `multimodal_test_public.tsv`.
-   - Upload it to your Google Drive at `MyDrive/fake-news/data/`.
+3. **Dataset: automatic.** On the first run, the notebook downloads `multimodal_test_public.tsv` (about 15 MB, 59k posts) from the official [Fakeddit Drive folder](https://drive.google.com/drive/folders/1jU7qgDqU1je9Y0PMKJ_f31yXRo5uWGFm) into `MyDrive/fake-news/data/`. Later runs reuse that copy.
+   - If Google Drive refuses the download, which happens sometimes when many people download at once: wait a bit and run again. Or download the file by hand from the folder's `multimodal_only_samples` subfolder and upload it to `MyDrive/fake-news/data/`.
 4. **Quick check first:** set `QUICK_TEST = True` in the Settings cell, then **Runtime → Run all**. It takes about 5 minutes.
 5. **Real run:** set `QUICK_TEST = False` and **Run all** again. It takes about 15–25 minutes, mostly BERT training.
 
@@ -69,7 +67,7 @@ Images are **not** used in Phase 1. Each post's `image_url` is kept in the split
 
 ```
 MyDrive/fake-news/
-├── data/multimodal_test_public.tsv      ← you upload this
+├── data/multimodal_test_public.tsv      ← downloaded automatically on the first run
 └── phase1/
     ├── splits/train.csv, val.csv, test.csv
     ├── models/

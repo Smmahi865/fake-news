@@ -1,0 +1,5 @@
+[theme]
+primaryColor = "#7a1f3d"
+
+[server]
+maxUploadSize = 10   # MB, enough for a news image

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Trained models and data are too big for GitHub (keep them in Google Drive / Hugging Face)
+models/*
+!models/README.md
+data/
+*.tsv
+*.zip
+
+# Secrets (Streamlit Cloud: paste them in the app's Settings -> Secrets instead)
+.streamlit/secrets.toml
+
+# OS
+.DS_Store

@@ -1,8 +1,9 @@
 # Packages the Streamlit app needs (used by Streamlit Community Cloud).
 # The CPU-only PyTorch build is much smaller and is all the app needs.
 --extra-index-url https://download.pytorch.org/whl/cpu
-torch>=2.3
+torch>=2.6
 transformers>=4.40
+huggingface_hub>=0.23
 streamlit>=1.35
 pillow>=10.0
 numpy>=1.26

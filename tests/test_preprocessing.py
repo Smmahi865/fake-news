@@ -1,9 +1,8 @@
-import json
-from pathlib import Path
+import pytest
+from conftest import PHASE1_NOTEBOOK, PHASE2_NOTEBOOK, notebook_function
 
 from fakenews.preprocessing import clean_text
 
-NOTEBOOK = Path(__file__).resolve().parent.parent / "notebooks" / "Phase1_Fake_News_Colab.ipynb"
 CASES = ["Breaking: Aliens LAND in Texas!!! http://fake.com/x",
          "  Man's   dog wins award (again) www.news.org  ",
          "Café prices up 20% — report", 12345, ""]
@@ -15,13 +14,10 @@ def test_clean_text_examples():
     assert clean_text("") == ""
 
 
-def test_matches_notebook():
-    """The app must clean text exactly like the notebook did during training."""
-    cells = json.loads(NOTEBOOK.read_text())["cells"]
-    src = next("".join(c["source"]) for c in cells
-               if c["cell_type"] == "code" and "def clean_text" in "".join(c["source"]))
-    func_src = src[src.index("def clean_text"):].split("\n\n")[0]
+@pytest.mark.parametrize("notebook", [PHASE1_NOTEBOOK, PHASE2_NOTEBOOK], ids=["phase1", "phase2"])
+def test_matches_notebook(notebook):
+    """The app must clean text exactly like the notebooks did during training."""
     ns = {}
-    exec("import re\n" + func_src, ns)
+    exec("import re\n" + notebook_function(notebook, "clean_text"), ns)
     for case in CASES:
         assert ns["clean_text"](case) == clean_text(case)

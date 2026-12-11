@@ -21,6 +21,7 @@ fake-news/
 │   ├── fusion.py               ← combining the scores, using the weights in fusion.json (Phase 2)
 │   └── pipeline.py             ← the whole check for one post, and its plain-language explanation
 ├── notebooks/
+│   ├── Fake_News_Colab.ipynb          ← both phases in one notebook: steps 1–12 are Phase 1, steps 13–26 are Phase 2
 │   ├── Phase1_Fake_News_Colab.ipynb   ← Phase 1 on Google Colab: data, baseline, BERT
 │   └── Phase2_Fake_News_Colab.ipynb   ← Phase 2 on Google Colab: images, CLIP, fusion, upload to Hugging Face
 ├── models/                     ← trained models for local runs (not in Git)
